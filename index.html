@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nathalie Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' }
+
+      function openModal(title, longText, imageSrc, tags) {
+          const modal = document.getElementById('project-modal');
+          const content = document.getElementById('modal-content');
+          
+          if (modal && content) {
+              content.innerHTML = `
+                  <h2 class="text-4xl font-extrabold dark:text-white mb-6">${title}</h2>
+                  
+                  <div class="space-y-6">
+                      <div class="w-full h-64 md:h-80 overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-700 shadow-inner">
+                          <img src="${imageSrc}" alt="${title}" class="w-full h-full object-contain p-4">
+                      </div>
+
+                      <p class="text-gray-500 dark:text-gray-400 italic text-sm font-medium border-b border-gray-100 dark:border-gray-700 pb-4">
+                          ${tags}
+                      </p>
+
+                      <div class="text-gray-600 dark:text-gray-300 leading-relaxed text-lg pt-2">
+                          <p>${longText}</p>
+                      </div>
+                  </div>
+              `;
+              modal.classList.remove('hidden');
+              document.body.style.overflow = 'hidden';
+          }
+      }
+
+      function closeModal() {
+          const modal = document.getElementById('project-modal');
+          if (modal) {
+              modal.classList.add('hidden');
+              document.body.style.overflow = 'auto'; 
+          }
+      }
+
+      function openContactModal() {
+          const modal = document.getElementById('project-modal');
+          const content = document.getElementById('modal-content');
+          if (modal && content) {
+              content.innerHTML = `
+                  <div class="text-center space-y-8">
+                      <div class="text-5xl">💌</div>
+                      <h2 class="text-4xl font-bold dark:text-white">Let's Connect!</h2>
+                      <p class="text-gray-600 dark:text-gray-400 text-lg">
+                        I'm always open to new exciting projects, collaborations, or just a coffee and some UX talk.
+                      </p>
+                      <div class="grid grid-cols-1 gap-4 max-w-sm mx-auto">
+                          <a href="mailto:nathalie.hirvonen@hotmail.com" class="flex items-center justify-center gap-3 bg-pink-500 text-white p-4 rounded-2xl font-bold hover:bg-purple-600 transition shadow-lg">
+                              <span>✉️</span> nathalie.hirvonen@hotmail.com
+                          </a>
+                          <a href="https://linkedin.com/in/nathalie-hirvonen-413542333" target="_blank" class="flex items-center justify-center gap-3 bg-[#0077b5] text-white p-4 rounded-2xl font-bold hover:opacity-90 transition shadow-lg">
+                              <span>🔗</span> My LinkedIn
+                          </a>
+                      </div>
+                  </div>`;
+              modal.classList.remove('hidden');
+              document.body.style.overflow = 'hidden';
+          }
+      }
+    </script>
+</head>
+
+<body class="bg-white dark:bg-gray-900 transition-colors duration-500 text-gray-900 dark:text-gray-100 font-sans">
+
+    <div class="fixed top-6 right-6 z-[100]">
+        <button id="theme-toggle" class="bg-gray-800 dark:bg-yellow-400 text-white dark:text-gray-900 px-6 py-2 rounded-full font-medium shadow-lg transition transform hover:scale-105 active:scale-95">
+            Switch Theme 🌙
+        </button>
+    </div>
+
+    <section class="min-h-screen flex items-center px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h1 class="text-6xl font-extrabold leading-tight">
+                    Hi!👋 I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">Nathalie</span>
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-400">UX Designer | Research • Design • Code</p>
+                <div class="flex gap-4">
+                    <a href="#projects" class="bg-pink-500 text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:bg-purple-500 transition">View Projects</a>
+                    <button onclick="openContactModal()" class="border border-gray-300 dark:border-gray-700 px-8 py-4 rounded-xl font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition text-center">
+                        Contact Me
+                    </button>
+                </div>
+            </div>
+            
+            <div class="relative flex justify-center md:justify-end pt-12 md:pt-0">
+                <div class="w-full max-w-xs md:max-w-sm aspect-square rounded-3xl overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-800">
+                    <img src="me.jpg" alt="Nathalie" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 bg-gray-50 dark:bg-gray-800/30">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                
+                 <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-2xl font-bold mb-2">Recycla</h3>
+                    <p class="text-gray-500 mb-6 italic text-sm font-medium">UX Research • UI Design • Figma • Google Analytics • Hotjar</p>
+                    <button onclick="openModal('Recycla', 'This project is from my internship at Recycla AB. The company needed help with a solution to increase their winrate. I created a widget design of their already existing quote request that could be applied to all their sites for an easy and fast way for their customer to fill out the form.', 'recycla.jpg', 'Ux Research • Ui Design • Figma • Google Analytics • Hotjar')" 
+                            class="mt-auto text-pink-500 font-bold hover:underline text-left">View Project →</button>
+                </div>
+               <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-2xl font-bold mb-2">ReGo</h3>
+                    <p class="text-gray-500 mb-6 italic text-sm font-medium">Figma • UX Research • UI Design</p>
+                    <button onclick="openModal('ReGo', 'In this project, my team was tasked with developing a solution to a real-world challenge within the recycling industry. Together we designed an app aimed at helping everyday users recycle correctly, addressing the common issue of incorrectly sorted waste that often prevents materials from being properly recycled at the station. Throughout this project, I gained valuable insights into the recycling industry and how complex its challenges can be. I also learned how to work in an agile way within a team, and how to adapt to different personalities, communication styles, and ways of working to keep the collaboration effective and positive.', 'rego.jpg', 'Figma • UX Research • UI Design')" 
+                            class="mt-auto text-pink-500 font-bold hover:underline text-left">View Project →</button>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-2xl font-bold mb-2">EagleEats</h3>
+                    <p class="text-gray-500 mb-6 italic text-sm font-medium">Figma • UX Research • UI Design</p>
+                    <button onclick="openModal('EagleEats', 'The user case behind this project was to create a solution for a grocery store whose customers aged 20–30 were underrepresented in online shopping. Our research revealed that many users avoid online grocery shopping due to the time-consuming and often overwhelming category-based navigation. To address this, we designed an app featuring an innovative map-based interface that mirrors the layout of the selected grocery store, giving users a familiar, in-store-like experience while shopping online. One of the most valuable takeaways from this project was the importance of user research in creating meaningful design solutions. Through interviews and surveys, we discovered key insights about the target group’s behaviors, frustrations, and needs – insights that ultimately shaped the direction of our concept.', 'eagleeats.jpg', 'Figma • UX Research • UI Design')" 
+                            class="mt-auto text-pink-500 font-bold hover:underline text-left">View Project →</button>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-2xl font-bold mb-2">Anahita</h3>
+                    <p class="text-gray-500 mb-6 italic text-sm font-medium">UX research • Web design • Responsive UI design • Branding •  WCAG</p>
+                    <button onclick="openModal('Anahita', 'Many spa resorts are inaccessible, lack gender-neutral options, and don’t let guests choose service providers. There was no digital solution that made inclusivity clear and easy to navigate. We created an innovative, end-to-end solution: the brand identity, graphic profile, responsive website, and mobile app. The digital experience highlights accessibility, gender-neutral facilities, and service provider preferences, all following WCAG standards. Users can confidently explore services across devices, and the platform sets a new standard for inclusivity in the spa industry.', 'anahita.jpg', 'UX research • Web design • Responsive UI design • Branding •  WCAG • Accessibility')" 
+                            class="mt-auto text-pink-500 font-bold hover:underline text-left">View Project →</button>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold mb-2">TTB</h3>
+                    <p class="text-gray-500 mb-6 italic text-sm font-medium">Brand strategy • Visual identity design • Logo development</p>
+                    <button onclick="openModal('TTB', 'TTB Bygg is a new construction company seeking a brand that reflects humor, reliability, and knowledge. I conducted industry research and explored playful, modern concepts inspired by Bob the Builder, Bauhaus, and modernism. After iterating logo ideas—from humorous motifs to a symbolic design—we developed a final logo with the T as a hammer and the B as houses, paired with a vibrant color palette. The branding communicates energy, playfulness, and trustworthiness, setting TTB Bygg apart and providing a strong foundation for marketing and digital presence.', 'ttb.jpg', 'Brand strategy • Visual identity design • Logo development')" 
+                            class="mt-auto text-pink-500 font-bold hover:underline text-left">View Project →</button>
+                </div>
+
+                
+
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h3 class="text-2xl font-bold mb-2">Web Development</h3>
+                    <p class="text-gray-500 mb-6 italic text-sm font-medium">JavaScript • HTML • Frontend</p>
+                    <button onclick="openModal('HTML • CSS  • JavaScript • Frontend  • VisualStudio', 'As part of the “Programming for UX Designers” course, I learned the basics of HTML, CSS, and JavaScript using Visual Studio. The task was to replicate an existing website while adding interactive and responsive elements. I Recreated the website structure and styling using HTML and CSS, added a clickable menu to navigate between pages and made the site fully responsive for desktop, tablet, and mobile. The project strengthened my understanding of coding fundamentals, responsive design, and interactive UI elements, bridging the gap between UX design and front-end implementation.', 'web.jpg', 'HTML • CSS  • JavaScript • Frontend  • VisualStudio')" 
+                            class="mt-auto text-pink-500 font-bold hover:underline text-left">View Project →</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="project-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="relative bg-white dark:bg-gray-800 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl p-8 md:p-12">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-2xl text-gray-400 hover:text-black dark:hover:text-white">✕</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+<footer class="py-12 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="text-gray-500 dark:text-gray-400 text-sm">
+            © 2026 Nathalie Hirvonen. All rights reserved.
+        </div>
+
+        <div class="flex gap-8">
+            <a href="https://linkedin.com/in/nathalie-hirvonen-413542333" target="_blank" class="text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm font-medium">
+                LinkedIn
+            </a>
+            <a href="mailto:nathalie.hirvonen@hotmail.com" class="text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm font-medium">
+                Email
+            </a>
+        </div>
+    </div>
+</footer>
+    <script>
+        const themeBtn = document.getElementById('theme-toggle');
+        themeBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            themeBtn.innerText = document.documentElement.classList.contains('dark') ? "Switch to Light ☀️" : "Switch to Dark 🌙";
+        });
+    </script>
+</body>
+</html>
